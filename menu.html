@@ -54,16 +54,18 @@ body {
     font-size: 42px;
 }
 
-/* Москва */
+/* Москва — дневной фон */
 
 .city {
     height: 332px;
     position: relative;
     overflow: hidden;
-    background:
+    background-image:
         linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.12)),
-        url("moscow.PNG") center center / cover no-repeat,
-        linear-gradient(#5486ad, #a9c5d5 55%, #454545);
+        url("moscow.PNG");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
     border-bottom: 4px solid #555;
 }
 
@@ -79,6 +81,7 @@ body {
     font-weight: bold;
     line-height: 25px;
     text-shadow: 1px 2px 3px black;
+    z-index: 2;
 }
 
 /* Левое меню */
@@ -92,6 +95,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    z-index: 3;
 }
 
 .menu-button,
@@ -139,6 +143,7 @@ body {
     line-height: 1;
     text-shadow: 2px 3px 4px #003900;
     cursor: pointer;
+    z-index: 4;
 }
 
 /* Нижние кнопки */
