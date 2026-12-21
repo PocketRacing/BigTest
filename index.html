@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Большие гонки</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #171717;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.game {
+    width: 100%;
+    max-width: 390px;
+    min-height: 100vh;
+    margin: auto;
+    background: #292929;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ЭКРАН ВХОДА */
+
+#loginScreen {
+    position: relative;
+    height: 100vh;
+    min-height: 550px;
+    background: linear-gradient(#292929, #202020);
+}
+
+.logo {
+    position: absolute;
+    top: 2%;
+    left: 7%;
+    width: 86%;
+    height: 15%;
+    object-fit: contain;
+}
+
+.cars {
+    position: absolute;
+    top: 17%;
+    left: 3%;
+    width: 94%;
+    height: 22%;
+    object-fit: contain;
+}
+
+.description {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.play {
+    position: absolute;
+    top: 54%;
+    left: 9%;
+    width: 82%;
+    height: 48px;
+    border: 2px solid #398c18;
+    background: linear-gradient(#70d52b, #319900 55%, #176000);
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.loginActions {
+    position: absolute;
+    top: 67%;
+    left: 9%;
+    width: 82%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.loginActions button {
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ГЛАВНОЕ МЕНЮ */
+
+#menuScreen {
+    display: none;
+    min-height: 100vh;
+    background: #303030;
+}
+
+.topStats {
+    height: 29px;
+    background: linear-gradient(#151515, #444);
+    border-bottom: 2px solid #777;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.green {
+    color: #41e94c;
+}
+
+.gold {
+    color: #ffd52b;
+}
+
+.news {
+    height: 75px;
+    background: linear-gradient(#168900, #006000);
+    border: 2px solid #111;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #aaa;
+    background: linear-gradient(#ddd, #777);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    flex-shrink: 0;
+}
+
+.city {
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(160deg, transparent 40%, #315c38 41%, #517b42 62%, transparent 63%),
+        linear-gradient(25deg, #777 0%, #aaa 25%, #b8d5e5 26%, #77a8c0 65%, #405b3b 66%, #263c28 100%);
+}
+
+.city::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 190px;
+    right: -25px;
+    top: 35px;
+    background: #28472b;
+    border-radius: 50%;
+    box-shadow: -35px 20px 0 #3c6038, -65px 50px 0 #385536;
+}
+
+.city::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 85px;
+    background: linear-gradient(170deg, #777, #444);
+    border-top: 5px solid #aaa;
+}
+
+.location {
+    position: absolute;
+    top: 20px;
+    right: 12px;
+    width: 55%;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    text-shadow: 2px 2px 3px black;
+    z-index: 2;
+}
+
+.leftMenu {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 44%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menuButton {
+    height: 49px;
+    border: 1px solid #777;
+    border-left: 0;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(#eee, #999 48%, #555 52%, #333);
+    box-shadow: 2px 3px 4px #111, inset 0 1px 2px white;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 2px 2px black;
+    cursor: pointer;
+}
+
+.menuButton:active,
+.placeButton:active {
+    filter: brightness(0.7);
+}
+
+.refresh {
+    position: absolute;
+    right: 20px;
+    bottom: 12px;
+    z-index: 4;
+    font-size: 44px;
+    color: #24e51d;
+    text-shadow: 2px 3px 3px black;
+    cursor: pointer;
+}
+
+.places {
+    background: #393939;
+    padding: 10px 8px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 10px;
+}
+
+.placeButton {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #777;
+    background: linear-gradient(#ddd, #999 45%, #555 55%, #333);
+    box-shadow: 1px 2px 3px #111, inset 0 1px 2px white;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 1px 2px 2px black;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.placeIcon {
+    width: 58px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 34px;
+    filter: drop-shadow(2px 2px 2px black);
+}
+
+.placeName {
+    flex: 1;
+    text-align: center;
+}
+
+.bottomLinks {
+    background: #292929;
+    border-top: 2px solid #777;
+    padding: 12px 4px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.bottomLinks a {
+    color: #ddd;
+    text-decoration: underline;
+    margin: 0 5px;
+}
+
+.copyright {
+    margin-top: 8px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<!-- ЭКРАН ВХОДА -->
+<div id="loginScreen">
+
+    <img class="logo" src="logo.PNG" alt="Большие гонки">
+    <img class="cars" src="cars.PNG" alt="Транспорт">
+
+    <div class="description">
+        Гонки на крутых авто,<br>
+        власть, слава и<br>
+        красотки!
+    </div>
+
+    <button class="play" onclick="playGame()">Играть</button>
+
+    <div class="loginActions">
+        <button onclick="login()">🔑 Вход</button>
+        <button onclick="register()">✏️ Регистрация</button>
+    </div>
+
+</div>
+
+<!-- ГЛАВНОЕ МЕНЮ -->
+<div id="menuScreen">
+
+    <div class="topStats">
+        <span>🏆 <span class="green">100/100</span></span>
+        <span>⚽ 110 лв</span>
+        <span>🟡 7B</span>
+        <span>💰 24 000</span>
+    </div>
+
+    <div class="news">
+        <div class="avatar">👨🏻</div>
+        <div>
+            <span class="gold">Специальное предложение!</span><br>
+            Скорей сюда нужны игроки!<br>
+            <span class="green">+25 процентов к опыту!</span>
+        </div>
+    </div>
+
+    <div class="city">
+
+        <div class="location">
+            г. Баку<br>
+            р-н Карадагский
+        </div>
+
+        <div class="leftMenu">
+            <button class="menuButton" onclick="openSection('Игрок')">Игрок 🚩</button>
+            <button class="menuButton" onclick="openSection('Гонки')">Гонки</button>
+            <button class="menuButton" onclick="openSection('Задания')">Задания</button>
+            <button class="menuButton" onclick="openSection('Соревнования')">Соревнования 🚩</button>
+            <button class="menuButton" onclick="openSection('Команда')">Команда</button>
+        </div>
+
+        <div class="refresh" onclick="alert('Город обновлён!')">⟳</div>
+
+    </div>
+
+    <div class="places">
+
+        <button class="placeButton" onclick="openSection('Гараж')">
+            <span class="placeIcon">🏠</span>
+            <span class="placeName">Гараж</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Автосалон')">
+            <span class="placeIcon">🏎️</span>
+            <span class="placeName">Автосалон</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Бар')">
+            <span class="placeIcon">☕</span>
+            <span class="placeName">Бар 🚩</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Зал славы')">
+            <span class="placeIcon">🏆</span>
+            <span class="placeName">Зал славы</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Банк')">
+            <span class="placeIcon">🏦</span>
+            <span class="placeName">Банк</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Выставка')">
+            <span class="placeIcon">🚘</span>
+            <span class="placeName">Выставка</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('ГИБДД')">
+            <span class="placeIcon">👮</span>
+            <span class="placeName">ГИБДД 🚩</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Магазин')">
+            <span class="placeIcon">🏪</span>
+            <span class="placeName">Магазин 🚩</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Работа')">
+            <span class="placeIcon">🏢</span>
+            <span class="placeName">Работа</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Казино')">
+            <span class="placeIcon">🎰</span>
+            <span class="placeName">Казино 🚩</span>
+        </button>
+
+        <button class="placeButton" onclick="openSection('Зачёты')">
+            <span class="placeIcon">🏁</span>
+            <span class="placeName">Зачёты</span>
+        </button>
+
+    </div>
+
+    <div class="bottomLinks">
+        <a onclick="openSection('Об игре')">Об игре</a>
+        <a onclick="openSection('Поддержка')">Поддержка</a>
+        <a onclick="openSection('Группа')">Группа</a>
+
+        <div class="copyright">
+            © LitWink 2012-2027 beta
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function playGame() {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("menuScreen").style.display = "block";
+}
+
+function login() {
+    alert("Форма входа будет добавлена.");
+}
+
+function register() {
+    alert("Форма регистрации будет добавлена.");
+}
+
+function openSection(name) {
+    alert(name + "\nРаздел пока находится в разработке.");
+}
+</script>
+
+</body>
+</html>
