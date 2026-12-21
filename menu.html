@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -30,20 +31,20 @@ body {
 /* Сообщение игрокам */
 
 .player-message {
-    height: 103px;
+    min-height: 88px;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px;
+    padding: 7px;
     background: linear-gradient(#079000, #005500);
-    border-bottom: 4px solid #222;
-    font-size: 17px;
+    border-bottom: 3px solid #222;
+    font-size: 16px;
     text-shadow: 1px 2px 3px #000;
 }
 
 .avatar {
-    width: 78px;
-    height: 78px;
+    width: 66px;
+    height: 66px;
     flex-shrink: 0;
     border: 2px solid #aaa;
     border-radius: 4px;
@@ -51,13 +52,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 42px;
+    font-size: 36px;
 }
 
-/* Москва — дневной фон */
+/* Москва */
 
 .city {
-    height: 332px;
+    height: 310px;
     position: relative;
     overflow: hidden;
     background-image:
@@ -66,20 +67,20 @@ body {
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
-    border-bottom: 4px solid #555;
+    border-bottom: 3px solid #555;
 }
 
 .location {
     position: absolute;
-    top: 24px;
-    right: 0;
-    width: 54%;
-    padding: 9px;
+    top: 18px;
+    right: 12px;
+    width: 48%;
+    padding: 7px;
     text-align: center;
     background: rgba(20,20,20,.48);
-    font-size: 19px;
+    font-size: 17px;
     font-weight: bold;
-    line-height: 25px;
+    line-height: 22px;
     text-shadow: 1px 2px 3px black;
     z-index: 2;
 }
@@ -89,12 +90,12 @@ body {
 .left-menu {
     position: absolute;
     left: 0;
-    top: 18px;
-    width: 54%;
-    max-width: 215px;
+    top: 15px;
+    width: 42%;
+    max-width: 190px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     z-index: 3;
 }
 
@@ -109,10 +110,10 @@ body {
         #686868 65%,
         #303030 100%
     );
-    border: 2px solid #777;
+    border: 1px solid #777;
     box-shadow:
         inset 0 1px 2px #eee,
-        0 2px 4px #111;
+        0 2px 3px #111;
     text-shadow: 1px 2px 2px #222;
     font-weight: bold;
     cursor: pointer;
@@ -120,10 +121,10 @@ body {
 
 .menu-button {
     width: 100%;
-    height: 50px;
+    height: 39px;
     border-left: none;
     border-radius: 0 4px 4px 0;
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .menu-button:active,
@@ -136,10 +137,10 @@ body {
 
 .refresh {
     position: absolute;
-    right: 25px;
-    bottom: 12px;
+    right: 20px;
+    bottom: 10px;
     color: #16ff00;
-    font-size: 58px;
+    font-size: 48px;
     line-height: 1;
     text-shadow: 2px 3px 4px #003900;
     cursor: pointer;
@@ -149,46 +150,46 @@ body {
 /* Нижние кнопки */
 
 .places {
-    padding: 12px 45px 18px;
+    padding: 12px 30px 15px;
     display: grid;
-    grid-template-columns: 220px 1fr;
-    grid-auto-rows: 62px;
-    gap: 14px 18px;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 47px;
+    gap: 9px 12px;
     background: linear-gradient(110deg, #393939, #292929);
 }
 
 .place-button {
     width: 100%;
-    height: 48px;
+    height: 37px;
     align-self: center;
     border-radius: 3px;
-    font-size: 19px;
+    font-size: 16px;
 }
 
 .place-icon {
     position: absolute;
-    left: 3px;
+    left: 5px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 36px;
+    font-size: 25px;
     filter: drop-shadow(2px 3px 2px #111);
 }
 
 .place-name {
     display: block;
-    padding-left: 35px;
+    padding-left: 29px;
     padding-right: 3px;
 }
 
 /* Нижняя панель */
 
 .footer {
-    min-height: 65px;
-    padding: 12px 5px;
+    min-height: 58px;
+    padding: 10px 5px;
     text-align: center;
     background: #292929;
     border-top: 3px double #888;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .footer a {
@@ -198,46 +199,48 @@ body {
 }
 
 .copyright {
-    margin-top: 12px;
+    margin-top: 9px;
     color: #aaa;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 /* Телефоны */
 
 @media(max-width: 500px) {
     .left-menu {
-        width: 35%;
-        gap: 12px;
+        width: 38%;
+        gap: 8px;
     }
 
     .menu-button {
-        height: 50px;
-        font-size: clamp(12px, 3.5vw, 18px);
+        height: 36px;
+        font-size: clamp(12px, 3.5vw, 16px);
     }
 
     .location {
-        width: 58%;
-        font-size: clamp(14px, 3.8vw, 19px);
+        width: 53%;
+        right: 7px;
+        font-size: clamp(13px, 3.8vw, 17px);
     }
 
     .places {
-        padding: 12px 7% 18px;
-        grid-template-columns: 1fr 1.15fr;
-        gap: 14px 12px;
-        grid-auto-rows: 62px;
+        padding: 10px 5% 14px;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 9px;
+        grid-auto-rows: 43px;
     }
 
     .place-button {
-        font-size: clamp(13px, 3.7vw, 19px);
+        height: 35px;
+        font-size: clamp(12px, 3.7vw, 16px);
     }
 
     .place-icon {
-        font-size: clamp(24px, 7vw, 36px);
+        font-size: clamp(21px, 6vw, 26px);
     }
 
     .place-name {
-        padding-left: 30px;
+        padding-left: 27px;
     }
 }
 
@@ -245,11 +248,11 @@ body {
     .places {
         padding-left: 4%;
         padding-right: 4%;
-        gap: 12px 8px;
+        gap: 7px;
     }
 
     .place-name {
-        padding-left: 25px;
+        padding-left: 24px;
     }
 }
 </style>
